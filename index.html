@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="A live GitHub portfolio powered by public GitHub profile and repository data.">
+    <title>robikujei - GitHub Portfolio</title>
+    <link rel="stylesheet" href="styles.css">
+  </head>
+  <body>
+    <main class="shell">
+      <header class="topbar" aria-label="Portfolio controls">
+        <a class="brand" href="#" aria-label="GitHub portfolio home">
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 24 24" role="img">
+              <path d="M12 .5a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2.1c-3.4.7-4.1-1.5-4.1-1.5-.6-1.5-1.4-1.9-1.4-1.9-1.1-.8.1-.8.1-.8 1.3.1 2 1.3 2 1.3 1.1 1.9 3 1.4 3.7 1.1.1-.8.4-1.4.8-1.7-2.7-.3-5.5-1.4-5.5-6a4.7 4.7 0 0 1 1.2-3.2 4.4 4.4 0 0 1 .1-3.2s1-.3 3.3 1.2a11.3 11.3 0 0 1 6 0c2.3-1.5 3.3-1.2 3.3-1.2.6 1.4.2 2.6.1 3.2a4.7 4.7 0 0 1 1.2 3.2c0 4.6-2.8 5.7-5.5 6 .5.4.9 1.2.9 2.4v3.6c0 .3.2.7.8.6A12 12 0 0 0 12 .5Z"/>
+            </svg>
+          </span>
+          <span>GitHub Portfolio</span>
+        </a>
+
+        <form class="lookup" id="lookup-form" autocomplete="off">
+          <label class="sr-only" for="username-input">GitHub username</label>
+          <input id="username-input" name="username" type="text" inputmode="text" spellcheck="false" placeholder="robikujei">
+          <button class="primary-action" type="submit">
+            <svg aria-hidden="true" viewBox="0 0 24 24">
+              <path d="M11 4a7 7 0 1 0 4.4 12.4l3.1 3.1 1.4-1.4-3.1-3.1A7 7 0 0 0 11 4Zm0 2a5 5 0 1 1 0 10 5 5 0 0 1 0-10Z"/>
+            </svg>
+            Load
+          </button>
+        </form>
+      </header>
+
+      <section class="workspace" aria-live="polite">
+        <aside class="profile-panel">
+          <div class="avatar-wrap">
+            <img id="avatar" class="avatar" src="" alt="">
+            <div class="avatar-fallback" id="avatar-fallback" aria-hidden="true">
+              <span>GH</span>
+            </div>
+          </div>
+
+          <div class="identity">
+            <p class="eyebrow" id="profile-handle">@robikujei</p>
+            <h1 id="profile-name">Loading robikujei's GitHub portfolio</h1>
+            <p id="profile-bio">Public repositories, project signals, and recent GitHub activity from GitHub.</p>
+          </div>
+
+          <div class="profile-links" id="profile-links"></div>
+
+          <dl class="metrics" aria-label="Profile metrics">
+            <div>
+              <dt>Repos</dt>
+              <dd id="metric-repos">--</dd>
+            </div>
+            <div>
+              <dt>Followers</dt>
+              <dd id="metric-followers">--</dd>
+            </div>
+            <div>
+              <dt>Following</dt>
+              <dd id="metric-following">--</dd>
+            </div>
+          </dl>
+        </aside>
+
+        <section class="content-panel">
+          <div class="status-row">
+            <div>
+              <p class="eyebrow">Portfolio Snapshot</p>
+              <h2 id="snapshot-title">Loading public work</h2>
+            </div>
+            <a class="ghost-action disabled" id="github-link" href="#" target="_blank" rel="noreferrer">
+              <svg aria-hidden="true" viewBox="0 0 24 24">
+                <path d="M14 3h7v7h-2V6.4l-9.3 9.3-1.4-1.4L17.6 5H14V3ZM5 5h6v2H7v10h10v-4h2v6H5V5Z"/>
+              </svg>
+              GitHub
+            </a>
+          </div>
+
+          <div class="insight-grid">
+            <article class="insight">
+              <span class="insight-label">Public Stars</span>
+              <strong id="metric-stars">--</strong>
+            </article>
+            <article class="insight">
+              <span class="insight-label">Forks</span>
+              <strong id="metric-forks">--</strong>
+            </article>
+            <article class="insight">
+              <span class="insight-label">Top Language</span>
+              <strong id="metric-language">--</strong>
+            </article>
+          </div>
+
+          <div class="section-head">
+            <div>
+              <p class="eyebrow">Featured Work</p>
+              <h2>Repositories</h2>
+            </div>
+            <div class="segmented" role="tablist" aria-label="Repository filter">
+              <button class="segment active" data-filter="all" type="button">All</button>
+              <button class="segment" data-filter="source" type="button">Source</button>
+              <button class="segment" data-filter="forks" type="button">Forks</button>
+            </div>
+          </div>
+          <div class="repo-grid" id="repo-grid">
+            <article class="empty-state">
+              <h3>No profile loaded</h3>
+              <p>This portfolio loads robikujei by default. Add <code>?user=anothername</code> to preview another GitHub profile.</p>
+            </article>
+          </div>
+
+          <div class="lower-grid">
+            <section class="panel-section">
+              <div class="section-head compact">
+                <div>
+                  <p class="eyebrow">Language Mix</p>
+                  <h2>Stack</h2>
+                </div>
+              </div>
+              <div class="language-bars" id="language-bars"></div>
+            </section>
+
+            <section class="panel-section">
+              <div class="section-head compact">
+                <div>
+                  <p class="eyebrow">Recent Public Activity</p>
+                  <h2>Timeline</h2>
+                </div>
+              </div>
+              <ol class="activity-list" id="activity-list"></ol>
+            </section>
+          </div>
+        </section>
+      </section>
+    </main>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+    <script src="app.js"></script>
+  </body>
+</html>
