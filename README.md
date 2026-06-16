@@ -1,10 +1,10 @@
-# GitHub Portfolio
+# Rovic Jay Cueme
 
-A self-contained GitHub portfolio for `robikujei` that turns a public GitHub profile into a profile, repository showcase, language breakdown, and recent activity view.
+A self-contained GitHub portfolio for Rovic Jay Cueme, using `robikujei` to turn a public GitHub profile into a profile, repository showcase, language breakdown, and recent activity view.
 
 ## Use It
 
-Open `index.html` in a browser. It loads `robikujei` by default, and you can still preview another profile with the `?user=` query parameter.
+Open `index.html` in a browser. It loads Rovic Jay Cueme's GitHub profile by default, and you can still preview another profile with the `?user=` query parameter.
 
 Example:
 

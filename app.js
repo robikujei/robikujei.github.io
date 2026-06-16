@@ -39,6 +39,7 @@ const languageColors = {
 };
 
 const defaultUser = "robikujei";
+const defaultDisplayName = "Rovic Jay Cueme";
 let repositories = [];
 let activeFilter = "all";
 let toastTimer;
@@ -125,7 +126,7 @@ function setLoading(username) {
 }
 
 function renderProfile(profile) {
-  const displayName = profile.name || profile.login;
+  const displayName = getDisplayName(profile);
   document.title = `${displayName} - GitHub Portfolio`;
   profileHandle.textContent = `@${profile.login}`;
   profileName.textContent = displayName;
@@ -150,6 +151,14 @@ function renderProfile(profile) {
   githubLink.href = profile.html_url;
   githubLink.classList.remove("disabled");
   snapshotTitle.textContent = `${displayName}'s public work`;
+}
+
+function getDisplayName(profile) {
+  if (profile.login === defaultUser) {
+    return profile.name || defaultDisplayName;
+  }
+
+  return profile.name || profile.login;
 }
 
 function renderStats(profile, repos) {
